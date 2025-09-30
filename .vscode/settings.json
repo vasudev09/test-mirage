@@ -1,0 +1,28 @@
+{
+  // Basic Editor Settings
+  "editor.tabSize": 2, // Sets the number of spaces a tab is equal to
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true, // Automatically formats code when you save a file
+  "editor.insertSpaces": true, // Uses spaces instead of tabs for indentation
+  "editor.detectIndentation": false, // Prevents VS Code from guessing tab size based on file content
+  "files.eol": "\n", // Uses LF (Unix-style) line endings instead of CRLF
+  "files.trimTrailingWhitespace": true, // Removes extra spaces at the end of lines
+
+  // JSON Settings
+  "json.format.keepLines": true,
+
+  // Workspace Settings
+  "workbench.editor.labelFormat": "short",
+
+  // Editor Enhancements
+  "editor.wordWrap": "off", // Disables word wrapping when extends editor viewport
+  "editor.bracketPairColorization.enabled": true, // Colorizes matching brackets
+
+  // Import Cost Extension Settings
+  "importCost.smallPackageLightColor": "#707070",
+  "importCost.smallPackageDarkColor": "#707070",
+  "importCost.mediumPackageLightColor": "#707070",
+  "importCost.mediumPackageDarkColor": "#707070",
+  "importCost.largePackageLightColor": "#7f2e2e",
+  "importCost.largePackageDarkColor": "#7f2e2e",
+}
