@@ -11,7 +11,7 @@ export default function Dashboard() {
   const logout = async () => {
     try {
       const res = await axios.get(`${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/api/auth/logout`);
-      router.push("/");
+      window.location.reload();
     } catch (e: unknown) {
       console.log(e);
     }

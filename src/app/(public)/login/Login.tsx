@@ -3,11 +3,8 @@
 import { showToast } from "@/hooks/useToast";
 import { Auth } from "@/types/auth";
 import axios, { isAxiosError } from "axios";
-import { useRouter } from "next/navigation";
 
 export default function Login({ auth }: { auth: Auth }) {
-  const router = useRouter();
-
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -18,7 +15,7 @@ export default function Login({ auth }: { auth: Auth }) {
         data
       );
       showToast("success", "LogIn Successful!");
-      router.push("/dashboard");
+      window.location.reload();
     } catch (e: unknown) {
       let message = "An unexpected error occurred.";
       if (isAxiosError(e)) {
@@ -29,6 +26,7 @@ export default function Login({ auth }: { auth: Auth }) {
       showToast("error", message);
     }
   };
+
   return (
     <div>
       <div>Login</div>

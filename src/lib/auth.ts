@@ -2,6 +2,7 @@ import { Auth, User } from "@/types/auth";
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
 
+// session management on server side
 export const getAuth = async (): Promise<Auth> => {
   let auth: Auth = {
     loggedIn: false,

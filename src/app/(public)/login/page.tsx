@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 export default async function page() {
   const auth = await getAuth();
-  if (auth?.loggedIn) {
+  if (auth.loggedIn) {
     redirect("/dashboard");
   }
 
