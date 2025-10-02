@@ -11,6 +11,7 @@ export async function POST(req: Request) {
 
     const { token } = response.data;
     const res = NextResponse.json(response.data, { status: response.status });
+    // server side session management
     if (token) {
       res.cookies.set("access_token", token, {
         httpOnly: true,
