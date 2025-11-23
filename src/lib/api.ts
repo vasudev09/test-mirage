@@ -2,11 +2,11 @@ import axios, { AxiosRequestHeaders, isAxiosError, AxiosError } from "axios";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-const logEnabled =
-  process.env.NEXT_PUBLIC_ENV === "development" && process.env.ENABLE_SERVER_LOGS === "true";
+const showLogs =
+  process.env.NEXT_PUBLIC_ENV === "development" && process.env.SHOW_SERVER_LOGS === "true";
 
 export const axiosInstance = axios.create({
-  baseURL: process.env.API_URL ?? "",
+  baseURL: process.env.API_BASE_URL ?? "",
   withCredentials: true,
 });
 
@@ -19,7 +19,7 @@ axiosInstance.interceptors.request.use(
       config.headers.Authorization = `Bearer ${access_token}`;
     }
 
-    if (logEnabled) {
+    if (showLogs) {
       logApi({
         action: "Request",
         url: (config.baseURL || "") + config.url,
@@ -32,7 +32,7 @@ axiosInstance.interceptors.request.use(
     return config;
   },
   (error: AxiosError) => {
-    if (logEnabled) {
+    if (showLogs) {
       console.error("[API Request Error]", error.message);
     }
     return Promise.reject(error);
@@ -41,7 +41,7 @@ axiosInstance.interceptors.request.use(
 
 axiosInstance.interceptors.response.use(
   (response) => {
-    if (logEnabled) {
+    if (showLogs) {
       logApi({
         action: "Response",
         url: (response.config.baseURL || "") + response.config.url,
@@ -54,7 +54,7 @@ axiosInstance.interceptors.response.use(
   },
   (error: AxiosError) => {
     if (error.response && error.config) {
-      if (logEnabled) {
+      if (showLogs) {
         logApi({
           action: "Response",
           url: error.config.url ?? "",
@@ -63,7 +63,7 @@ axiosInstance.interceptors.response.use(
         });
       }
     } else {
-      if (logEnabled) {
+      if (showLogs) {
         console.error("[API Response Error]", error.message);
       }
     }
@@ -94,8 +94,7 @@ const logApi = <TBody = unknown>({
   });
 
   console.log(
-    `\n[${time}] API: ${action} ${method ? `[${method}]` : ""}${
-      status ? ` [${status}]` : ""
+    `\n[${time}] API: ${action} ${method ? `[${method}]` : ""}${status ? ` [${status}]` : ""
     } \x1b[38;2;30;135;200m${url}\x1b[0m`
   );
   if (headers) {
@@ -125,5 +124,3 @@ export function resolveServerApiError(e: unknown) {
 
   return NextResponse.json({ message }, { status: statusCode });
 }
-
-export function resolveApiError(e: unknown) {}

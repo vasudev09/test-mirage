@@ -27,10 +27,10 @@ export const getDecodedToken = (token: string) => {
   try {
     const secret = Buffer.from(process.env.JWT_SECRET ?? "", "base64");
     const decoded = jwt.verify(token, secret);
-    if (!decoded) {
-      throw new Error("Invalid token");
+    if (decoded) {
+      return decoded;
     }
-    return decoded;
+    return null;
   } catch (e: unknown) {
     return null;
   }

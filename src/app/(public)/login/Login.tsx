@@ -10,10 +10,7 @@ export default function Login({ auth }: { auth: Auth }) {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
     try {
-      const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/api/auth/login`,
-        data
-      );
+      const res = await axios.post(`${process.env.NEXT_PUBLIC_APP_URL ?? ""}/api/auth/login`, data);
       showToast("success", "LogIn Successful!");
       window.location.reload();
     } catch (e: unknown) {

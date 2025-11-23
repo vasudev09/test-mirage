@@ -18,6 +18,6 @@ export const metadata: Metadata = {
     title: `About`,
   },
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/about`,
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/about`,
   },
 };

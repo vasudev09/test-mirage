@@ -25,6 +25,6 @@ export const metadata: Metadata = {
     title: `Login`,
   },
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/login`,
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/login`,
   },
 };

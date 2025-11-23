@@ -6,20 +6,20 @@ import ToastProvider from "@/providers/ToastProvider";
 export const metadata: Metadata = {
   title: "Project Mirage",
   description: "Project Mirage",
-  metadataBase: new URL(`${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}`),
+  metadataBase: new URL(`${process.env.NEXT_PUBLIC_APP_URL ?? ""}`),
   applicationName: "Project Mirage",
   keywords: [""],
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}`,
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}`,
     languages: {
       en: "en",
     },
   },
-  manifest: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/site.webmanifest`,
+  manifest: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/site.webmanifest`,
   icons: {
-    icon: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/favicon/favicon.ico`,
-    shortcut: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/favicon/favicon-32x32.png`,
-    apple: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/favicon/favicon.png`,
+    icon: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/favicon/favicon.ico`,
+    shortcut: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/favicon/favicon-32x32.png`,
+    apple: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/favicon/favicon.png`,
   },
 
   robots: {
@@ -34,10 +34,10 @@ export const metadata: Metadata = {
     siteId: "Project Mirage",
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/images/logo.png`,
+        url: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/images/logo.png`,
       },
       {
-        url: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/favicon/favicon-32x32.png`,
+        url: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/favicon/favicon-32x32.png`,
       },
     ],
   },
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     description: "Project Mirage",
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/images/logo.png`,
+        url: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/images/logo.png`,
       },
       {
-        url: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/favicon/favicon-32x32.png`,
+        url: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/favicon/favicon-32x32.png`,
       },
     ],
     type: "website",
-    url: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}`,
+    url: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}`,
     siteName: "Project Mirage",
   },
 };

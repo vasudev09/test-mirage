@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: `Dashboard`,
   },
   alternates: {
-    canonical: `${process.env.NEXT_PUBLIC_FRONTEND_URL ?? ""}/dashboard`,
+    canonical: `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/dashboard`,
   },
   robots: {
     index: false,
