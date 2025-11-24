@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 const showLogs =
-  process.env.NEXT_PUBLIC_ENV === "development" && process.env.SHOW_SERVER_LOGS === "true";
+  process.env.NEXT_PUBLIC_ENV === "development";
 
 export const axiosInstance = axios.create({
   baseURL: process.env.API_BASE_URL ?? "",
