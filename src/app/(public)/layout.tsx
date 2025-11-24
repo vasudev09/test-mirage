@@ -1,4 +1,4 @@
-import Header from "@/components/features/Header";
+import Header from "@/components/main/Header";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
